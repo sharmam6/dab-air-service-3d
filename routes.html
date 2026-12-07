@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route health · Daytona Beach air service in 3D</title>
+<meta name="claude:search" content="A route health screen for Daytona Beach airport: a turning 3D ring of towers, one per route, sized by passengers and topped with white blocks for warning signs. Includes a level breakdown, an annual passenger chart and a sortable table of every route and its warning signs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="jet" viewBox="0 0 60 30"><path d="M4 16h40l10-3c2-.5 3 .5 2 1.5L50 17H8z" fill="currentColor"/><path d="M22 16 34 4h4l-6 12zM22 17l10 9h4l-5-9zM6 16l-3-8h3l5 8z" fill="currentColor"/></symbol></svg>
+<div class="wrap">
+<header class="hero">
+  <div class="brand"><svg aria-hidden="true"><use href="#jet"/></svg>Aviation analytics by Manvi Sharma · an independent analysis, not affiliated with Daytona Beach International Airport</div>
+  <h1 class="ttl"><span class="logo-slot" id="logo"><span class="wordmark"><b>DAB</b><span>Daytona Beach International<small>Airport · Daytona Beach, Florida</small></span></span></span><span>route health <em>in 3D</em></span></h1>
+  <h2 class="lede" id="lede">Loading…</h2>
+  <p class="dek">Each tower is one route, standing in a ring around the airport. Its height follows 2025 passengers; each white block on top is one warning sign. Grey glass towers are routes that ended in 2026; planes circle overhead. Click a tower, or a health level on the left to pick out its routes.</p>
+  <div class="fband" id="fband"></div>
+</header>
+<nav class="views" aria-label="Pages"><a href="index.html">Route map</a><a href="routes.html" aria-current="page">Route health</a><a href="pitch.html">Pitch list</a></nav>
+<div class="filters" id="chips" role="group" aria-label="Airline"></div>
+<section class="stagewrap">
+  <aside class="side3d" id="side" aria-label="Health levels"></aside>
+  <div class="stagebox" id="box">
+    <div class="stage" id="stage" role="img" aria-label="3D ring of towers, one per route from Daytona Beach, tall for busy routes, with white blocks for warning signs"></div>
+    <div class="ov tools3d"><button class="btn3d" id="reset3d" type="button">Reset view</button><button class="btn3d" id="spin" type="button" aria-pressed="true">Turntable</button></div>
+    <div class="ov legend3d"><b>How to read the towers</b>
+      <div class="row"><span><i style="background:#c6ff00"></i>Strong</span><span><i style="background:#3d7bff"></i>Stable</span><span><i style="background:#ffb547"></i>Watch</span><span><i style="background:#ff4d6a"></i>At risk</span><span><i style="background:rgba(93,104,128,.4);border:1px solid #5d6880"></i>Ended</span></div>
+      <div class="note">Height follows the square root of 2025 departing passengers, so small routes stay visible. A short plinth means no 2025 route figure. White blocks: one per warning sign.</div></div>
+    <div class="ov hint3d">Drag to orbit · scroll to zoom · click a tower</div>
+    <aside class="ov" id="card3d" aria-live="polite"><button class="x" type="button" aria-label="Close">×</button><div id="cardBody"></div></aside>
+  </div>
+</section>
+</div>
+<div class="wrap">
+  <section class="band two">
+    <div class="card"><h2 id="mixH">How the routes score</h2><p class="sub">Routes by health level, 2025–26 network. The four warning signs below decide the level.</p>
+      <div class="stackbar" id="stack"></div>
+      <ul class="signs">
+        <li><b>S</b><span><strong>Small:</strong> under 10,000 departing passengers in 2025.</span></li>
+        <li><b>T</b><span><strong>Thin:</strong> 3 or fewer flights a week, or seasonal only.</span></li>
+        <li><b>P</b><span><strong>Airline pulling back:</strong> the airline is cutting this market or its network.</span></li>
+        <li><b>N</b><span><strong>No backup:</strong> one airline, on a point-to-point leisure route with no hub behind it.</span></li>
+      </ul>
+      <p class="sub" style="margin:12px 0 0">No sign: Strong. One: Stable. Two: Watch. Three or four: At risk. A signal screen, not a forecast: load factors and fares need the T-100 seats and DB1B files.</p></div>
+    <div class="card"><h2 id="annH">Departing passengers by year</h2><p class="sub">2015 to 2025, all airlines; 2020, the pandemic year, in grey; 2025 in lime. Point at a bar for the year’s total.</p><div id="ann" class="fig" style="min-height:300px"></div></div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="card"><h2 id="tblH">Every route and its warning signs</h2><p class="sub">Click a column to sort, or a row to open the route in 3D.</p>
+      <div class="scroll"><table id="tbl"><thead><tr>
+        <th class="sort l" data-s="city">Route</th><th class="sort l" data-s="airline">Airline</th><th class="sort" data-s="pax2025">2025 passengers</th><th class="sort" data-s="per_day">A day</th>
+        <th class="c">Small</th><th class="c">Thin</th><th class="c">Pulling back</th><th class="c">No backup</th><th class="sort l" data-s="lvl">Level</th><th class="l">Schedule</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+  <footer>
+    <p>Built by Manvi Sharma as an independent air service analysis of Daytona Beach International Airport (DAB). Not affiliated with or endorsed by the airport or any airline. Passenger figures are BTS T-100 Segment departing passengers, as published by DWU Consulting; route status from airline news and schedules checked December 7, 2026.</p>
+    <details><summary>Sources</summary><ul class="src" id="srcs"></ul></details>
+  </footer>
+</div>
+<div id="tip" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {createStage, label, reduce} from './js/stage.js';
+import {makePlane} from './js/planes.js';
+const U = window.DU, D = U.D, K = D.kpi, ROUTES = D.routes, live = (r) => r.level !== 'Lost';
+let air = U.getAir(), lvSel = '';
+U.flightBand(document.getElementById('fband'), ['DAB → BDL · Breeze', 'DAB → PVD · Breeze', 'DAB → RDU · Breeze']);
+document.getElementById('srcs').innerHTML = D.sources.map((s) => `<li><a href="${U.esc(s.u)}" target="_blank" rel="noopener">${U.esc(s.t)}</a></li>`).join('');
+const sigKey = (f) => (f.startsWith('Small') ? 'S' : f.startsWith('Thin') ? 'T' : f.startsWith('Airline') ? 'P' : 'N');
+document.getElementById('lede').innerHTML = `<b>Only Atlanta and Charlotte score Strong.</b> ${K.levels['At risk']} routes are at risk, all on Breeze, and ${K.levels.Lost} ended in 2026`;
+
+// ---------- 3D towers ----------
+const S = createStage(document.getElementById('stage'), {home: [0, 17, 25], target: [0, 2.2, 0], dark: true, maxDist: 70});
+const {scene} = S;
+scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x03050a, 1.6));
+const sun = new THREE.DirectionalLight(0xfff3e0, 2.3); sun.position.set(-12, 22, 14); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(13, 72), new THREE.MeshStandardMaterial({color: 0x070b14, roughness: 0.9})); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const grid = new THREE.PolarGridHelper(12.5, 12, 5, 72, 0x2f6bff, 0x15244a); grid.position.y = 0.01; scene.add(grid);
+const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.7, 0.5, 48), new THREE.MeshStandardMaterial({color: 0xc6ff00, emissive: 0xc6ff00, emissiveIntensity: 0.45})); hub.position.y = 0.25; scene.add(hub);
+const hubL = label('DAB', {font: '700 40px Inter, system-ui, sans-serif', size: 1.1, bg: 'rgba(5,7,12,.9)', color: '#c6ff00'}); hubL.position.y = 1.3; scene.add(hubL);
+const glow = new THREE.Mesh(new THREE.RingGeometry(1.8, 2.0, 64), new THREE.MeshBasicMaterial({color: 0xc6ff00, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending})); glow.rotation.x = -Math.PI / 2; glow.position.y = 0.03; scene.add(glow);
+const world = new THREE.Group(); scene.add(world);
+const order = [...ROUTES].sort((a, b) => U.LEVELS.indexOf(a.level) - U.LEVELS.indexOf(b.level) || (b.pax2025 || 0) - (a.pax2025 || 0));
+const maxPax = Math.max(...ROUTES.map((r) => r.pax2025 || 0)), HMAX = 7.5, RAD = 8.4;
+const towers = order.map((r, i) => {
+  const a = (i / order.length) * Math.PI * 2 - Math.PI / 2, c = U.LV[r.level].hex;
+  const h = r.pax2025 ? 0.35 + HMAX * Math.sqrt(r.pax2025 / maxPax) : 0.25;
+  const g = new THREE.Group(); g.position.set(Math.cos(a) * RAD, 0, Math.sin(a) * RAD); g.lookAt(0, 0, 0); world.add(g);
+  const geo = new THREE.BoxGeometry(1.15, 1, 1.15); geo.translate(0, 0.5, 0);
+  const mat = live(r) ? new THREE.MeshStandardMaterial({color: c, emissive: c, emissiveIntensity: 0.22, roughness: 0.35, metalness: 0.1})
+    : new THREE.MeshStandardMaterial({color: 0x5d6880, transparent: true, opacity: 0.3, roughness: 0.1, metalness: 0.3, depthWrite: false});
+  const bar = new THREE.Mesh(geo, mat); bar.scale.y = reduce ? h : 0.001; g.add(bar);
+  if (!live(r)) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({color: 0x7ea2ff, transparent: true, opacity: 0.8})); bar.add(e); }
+  const blocks = r.flags.map((f, k) => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.32, 0.8), new THREE.MeshStandardMaterial({color: 0xfff2f4, emissive: 0xff4d6a, emissiveIntensity: 0.35, transparent: !live(r), opacity: live(r) ? 1 : 0.45})); b.userData.k = k; g.add(b); return b; });
+  const lb = label(`${r.dest} · ${r.pax2025 ? (r.pax2025 >= 1000 ? Math.round(r.pax2025 / 1000) + 'k' : r.pax2025) : '—'}`, {font: '700 40px Inter, system-ui, sans-serif', size: 0.62, bg: live(r) ? 'rgba(5,7,12,.9)' : 'rgba(40,46,60,.85)', color: live(r) ? '#eef3ff' : '#9fb0cf'}); g.add(lb);
+  const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, RAD - 2.2), new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: live(r) ? 0.55 : 0.25}));
+  spoke.position.set(0, 0.02, (RAD - 2.2) / 2 + 0.2); g.add(spoke);
+  const pick = {kind: 'route', r}; [bar, ...blocks].forEach((m) => { m.userData.pick = pick; S.pickables.push(m); });
+  return {r, g, bar, blocks, lb, h, delay: i * 0.08, t: 0};
+});
+// planes circling the ring at three heights, with fading contrails
+const orbit = [[10.6, 6.2, 0.11, 0x2f6bff], [11.4, 8.4, -0.085, 0xc6ff00], [9.8, 10.2, 0.065, 0x2f6bff]].map(([rad, y, w, tail], i) => {
+  const p = makePlane({tail}); p.scale.setScalar(0.04); scene.add(p);
+  const N = 22, tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+  const c = new THREE.Color(tail), cols = new Float32Array(N * 3); for (let k = 0; k < N; k++) { const f = Math.pow(1 - k / N, 1.5) * 0.8; cols[k * 3] = (0.5 + 0.5 * c.r) * f; cols[k * 3 + 1] = (0.5 + 0.5 * c.g) * f; cols[k * 3 + 2] = (0.5 + 0.5 * c.b) * f; }
+  tg.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  const tr = new THREE.Line(tg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false})); tr.frustumCulled = false; scene.add(tr);
+  return {p, tr, rad, y, w, a: i * 2.1, N};
+});
+const posAt = (o, a, v) => v.set(Math.cos(a) * o.rad, o.y + Math.sin(a * 3) * 0.25, Math.sin(a) * o.rad);
+const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), X1 = new THREE.Vector3(1, 0, 0);
+function placeOrbit(dt) {
+  orbit.forEach((o) => {
+    o.a += dt * o.w * 6; posAt(o, o.a, o.p.position); posAt(o, o.a + Math.sign(o.w) * 0.02, v1);
+    o.p.quaternion.setFromUnitVectors(X1, v1.sub(o.p.position).normalize());
+    const arr = o.tr.geometry.attributes.position; for (let k = 0; k < o.N; k++) { posAt(o, o.a - Math.sign(o.w) * k * 0.03, v2); arr.setXYZ(k, v2.x, v2.y, v2.z); } arr.needsUpdate = true;
+  });
+}
+placeOrbit(0);
+let spin = !reduce;
+const spinBtn = document.getElementById('spin');
+const setSpin = (v) => { spin = v; spinBtn.setAttribute('aria-pressed', String(v)); };
+setSpin(spin); spinBtn.onclick = () => setSpin(!spin);
+S.tickers.push((dt, now) => {
+  if (spin) world.rotation.y += dt * 0.12;
+  if (!reduce) placeOrbit(dt);
+  const gt = (now * 0.5) % 1; glow.scale.setScalar(1 + gt * 2.4); glow.material.opacity = 0.7 * (1 - gt);
+  towers.forEach((T) => {
+    T.t = Math.min(1, T.t + dt * 0.9 * (now > T.delay ? 1 : 0));
+    const e = reduce ? 1 : 1 - Math.pow(1 - T.t, 3), hh = Math.max(0.001, T.h * e);
+    T.bar.scale.y = hh;
+    T.blocks.forEach((b) => { b.position.y = hh + 0.22 + b.userData.k * 0.4 + (T.t < 1 ? (1 - e) * 3 : Math.sin(now * 2 + b.userData.k) * 0.04); });
+    T.lb.position.y = hh + 0.45 + T.blocks.length * 0.4 + 0.3;
+    const dim = (air && T.r.airline !== air) || (lvSel && T.r.level !== lvSel);
+    T.g.traverse((m) => { if (m.material) { if (m.userData.base == null) m.userData.base = m.material.opacity ?? 1; m.material.transparent = true; m.material.opacity = dim ? 0.12 : m.userData.base; } });
+  });
+});
+
+// card, picking, side
+const card = document.getElementById('card3d'), cardBody = document.getElementById('cardBody');
+function open(r) {
+  cardBody.innerHTML = U.routeCard(r); card.classList.add('open'); setSpin(false);
+  const T = towers.find((x) => x.r === r), p = new THREE.Vector3(); T.g.getWorldPosition(p);
+  S.flyTo(p.clone().setY(T.h / 2), p.clone().setY(0).normalize().multiplyScalar(9).add(new THREE.Vector3(0, 5, 0)));
+  document.querySelectorAll('#tbl tbody tr').forEach((tr) => tr.classList.toggle('sel', tr.dataset.k === r.dest));
+}
+const closeCard = () => { card.classList.remove('open'); document.querySelectorAll('#tbl tr.sel').forEach((tr) => tr.classList.remove('sel')); };
+card.querySelector('.x').onclick = () => { closeCard(); S.reset(); };
+document.getElementById('reset3d').onclick = () => { closeCard(); S.reset(); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCard(); });
+S.onPick = (p) => (p ? open(p.r) : closeCard());
+S.onHover = (p, e) => (p ? U.showTip(e, `<b>DAB → ${U.esc(p.r.dest)} · ${U.esc(p.r.airline)}</b><br>${U.esc(p.r.level)} · ${p.r.flags.length} warning ${p.r.flags.length === 1 ? 'sign' : 'signs'}<br>${U.esc(U.paxLine(p.r))}`) : U.hideTip());
+function side() {
+  const rs = ROUTES.filter(U.inAir(air));
+  document.getElementById('side').innerHTML = `<h3>Pick a health level</h3><p class="pm">${rs.length} routes${air ? ' on ' + U.esc(air) : ''}. Click again to show all.</p>` +
+    U.LEVELS.map((lv) => { const g = rs.filter((r) => r.level === lv); return `<button class="lvbtn" type="button" data-l="${lv}" aria-pressed="${lv === lvSel}"><i style="background:${U.LV[lv].css}"></i><span>${lv === 'Lost' ? 'Ended in 2026' : U.esc(lv)}<small>${g.length ? g.map((r) => r.dest).join(', ') : 'None'} · ${U.esc(U.LV[lv].say)}</small></span><b>${g.length}</b></button>`; }).join('');
+  document.querySelectorAll('.lvbtn').forEach((b) => { b.onclick = () => { lvSel = lvSel === b.dataset.l ? '' : b.dataset.l; side(); }; });
+}
+
+// ---------- 2D ----------
+function stack() {
+  const tot = ROUTES.length;
+  document.getElementById('stack').innerHTML = U.LEVELS.map((lv, i) => { const n = K.levels[lv] || 0; return n ? `<div class="${lv === 'Stable' || lv === 'Lost' ? 'lt2' : ''}" style="flex:${n};background:${U.LV[lv].css};animation-delay:${i * 90}ms" title="${lv}: ${n}">${n} ${lv === 'Lost' ? 'ended' : lv.toLowerCase()}</div>` : ''; }).join('');
+  document.getElementById('mixH').textContent = `${K.levels['At risk'] + K.levels.Watch} of ${tot - K.levels.Lost} routes still flying show two or more warning signs`;
+}
+function annual() {
+  const el = document.getElementById('ann'), W = el.clientWidth, H = 300, m = {t: 22, r: 8, b: 26, l: 44}, data = D.annual;
+  const x = d3.scaleBand(data.map((d) => d.y), [m.l, W - m.r]).padding(0.22), y = d3.scaleLinear([0, d3.max(data, (d) => d.pax) * 1.1], [H - m.b, m.t]).nice();
+  const y19 = data.find((d) => d.y === 2019).pax, y25 = data.at(-1).pax;
+  document.getElementById('annH').textContent = `2025 was the busiest year since at least 2015: ${U.nf(y25)}, ${U.sg((y25 / y19 - 1) * 100)}% on 2019`;
+  const svg = d3.select(el).selectAll('svg').data([0]).join('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `Annual departing passengers 2015 to 2025, ${U.nf(y25)} in 2025`);
+  svg.selectAll('*').remove();
+  y.ticks(4).forEach((t) => { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', '#1c2638'); svg.append('text').attr('class', 'ax').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(t / 1000 + 'k'); });
+  svg.append('g').selectAll('rect').data(data).join('rect').attr('x', (d) => x(d.y)).attr('width', x.bandwidth()).attr('rx', 3)
+    .attr('fill', (d) => (d.y === 2025 ? '#c6ff00' : d.y === 2020 ? '#5d6880' : '#2f6bff')).attr('y', H - m.b).attr('height', 0)
+    .transition().duration(reduce ? 0 : 700).delay((d, i) => (reduce ? 0 : i * 40)).attr('y', (d) => y(d.pax)).attr('height', (d) => H - m.b - y(d.pax));
+  data.forEach((d) => svg.append('text').attr('class', 'ax').attr('x', x(d.y) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(W < 480 ? "'" + String(d.y).slice(2) : d.y));
+    svg.append('g').selectAll('rect').data(data).join('rect').attr('x', (d) => x(d.y) - x.step() * 0.11).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).attr('fill', 'transparent')
+    .on('pointermove', (e, d) => { const p = data.find((z) => z.y === d.y - 1); U.showTip(e, `<b>${d.y}</b><br>${U.nf(d.pax)} departing passengers${p ? `<br>${U.sg((d.pax / p.pax - 1) * 100)}% on ${p.y}` : ''}`); }).on('pointerleave', U.hideTip);
+}
+let sortK = 'lvl', sortD = 1;
+function table() {
+  const lvl = (r) => U.LEVELS.indexOf(r.level);
+  const val = (r) => (sortK === 'lvl' ? lvl(r) : sortK === 'city' || sortK === 'airline' ? r[sortK] : (r[sortK] ?? -1));
+  const rs = ROUTES.filter(U.inAir(air)).sort((a, b) => { const va = val(a), vb = val(b); return (va < vb ? -1 : va > vb ? 1 : 0) * sortD || (b.pax2025 || 0) - (a.pax2025 || 0); });
+  const dot = (r, k) => `<td class="c"><span class="dot ${r.flags.some((f) => sigKey(f) === k) ? '' : 'off'}" aria-label="${r.flags.some((f) => sigKey(f) === k) ? 'Yes' : 'No'}"></span></td>`;
+  document.querySelector('#tbl tbody').innerHTML = rs.map((r) => `<tr data-k="${r.dest}"><td>${U.esc(r.city)} · ${r.dest}</td><td class="l">${U.esc(r.airline)}</td><td>${r.dest === 'JFK' ? '2,795 (Dec)' : U.nf(r.pax2025)}</td><td>${U.perDay(r)}</td>
+    ${dot(r, 'S')}${dot(r, 'T')}${dot(r, 'P')}${dot(r, 'N')}<td class="l"><span class="pill ${U.pillCls(r.level)}">${U.esc(r.level)}</span></td><td class="l" style="white-space:normal;min-width:16em;font-size:13px;color:var(--mut)">${U.esc(r.schedule)}</td></tr>`).join('');
+  document.querySelectorAll('#tbl tbody tr').forEach((tr) => { tr.onclick = () => { open(ROUTES.find((r) => r.dest === tr.dataset.k)); document.getElementById('box').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'}); }; });
+}
+document.querySelectorAll('#tbl th.sort').forEach((th) => { th.onclick = () => { const k = th.dataset.s; sortD = sortK === k ? -sortD : (k === 'pax2025' || k === 'per_day' ? -1 : 1); sortK = k; table(); }; });
+
+U.chips(document.getElementById('chips'), (a) => { air = a; closeCard(); side(); table(); });
+side(); stack(); annual(); table();
+let rw = 0; new ResizeObserver(() => { const w = document.getElementById('ann').clientWidth; if (w !== rw) { rw = w; annual(); } }).observe(document.getElementById('ann'));
+document.body.classList.add('ready');
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch list · Daytona Beach air service in 3D</title>
+<meta name="claude:search" content="A pitch list for Daytona Beach airport: five air service development opportunities, each with evidence numbers that count up, who to pitch, and what data is still needed, plus a timeline of route changes from 2023 to 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.pitch{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.pitch.in{opacity:1;transform:none}
+.who{display:inline-block;font:700 12px Inter,sans-serif;color:var(--mut);background:var(--panel);border-radius:999px;padding:3px 10px;margin:0 6px 6px 0}
+.needbox{background:linear-gradient(140deg,#1438b8,#0a1a5c 70%);border-color:#2f6bff;color:#e6eeff}
+.needbox h2{color:#fff}
+.needbox .sub{color:#b9c8f0!important}
+.needbox ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:14px}
+.needbox b{color:var(--lime)}
+@media(prefers-reduced-motion:reduce){.pitch{opacity:1;transform:none}}
+@media print{.pitch{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="jet" viewBox="0 0 60 30"><path d="M4 16h40l10-3c2-.5 3 .5 2 1.5L50 17H8z" fill="currentColor"/><path d="M22 16 34 4h4l-6 12zM22 17l10 9h4l-5-9zM6 16l-3-8h3l5 8z" fill="currentColor"/></symbol></svg>
+<div class="wrap">
+<header class="hero">
+  <div class="brand"><svg aria-hidden="true"><use href="#jet"/></svg>Aviation analytics by Manvi Sharma · an independent analysis, not affiliated with Daytona Beach International Airport</div>
+  <h1 class="ttl"><span class="logo-slot" id="logo"><span class="wordmark"><b>DAB</b><span>Daytona Beach International<small>Airport · Daytona Beach, Florida</small></span></span></span><span>the pitch <em>list</em></span></h1>
+  <h2 class="lede">Five things the airport could take to airlines in 2027, <b>each backed by its own numbers</b></h2>
+  <p class="dek">Ordered by what each is worth to the airport. Every figure links back to the route map and the route health screen; what still needs data is said plainly at the end.</p>
+  <div class="fband" id="fband"></div>
+</header>
+<nav class="views" aria-label="Pages"><a href="index.html">Route map</a><a href="routes.html">Route health</a><a href="pitch.html" aria-current="page">Pitch list</a></nav>
+<section class="band" style="padding-bottom:0">
+  <div class="card vid">
+    <div class="vbox"><video controls playsinline preload="metadata" poster="video/dab-tour-poster.jpg" aria-label="30-second tour of Daytona Beach air service on the 3D map"><source src="video/dab-tour.mp4" type="video/mp4"></video></div>
+    <div><h2>Show this first: the network in 30 seconds</h2><p class="sub">A silent clip filmed from the 3D route map, made to open a meeting with an airport or airline before the five pitches below.</p>
+      <p class="sub" style="margin:0"><a href="index.html#tour">Chapters and the live map →</a></p></div>
+  </div>
+</section>
+<section class="pitches band" id="pitches"></section>
+<section class="band" style="padding-top:4px">
+  <div class="card"><h2>How Daytona’s network changed, 2023 to 2027</h2><p class="sub">From airline announcements and news; red marks a loss.</p></div>
+  <div class="tl" id="tl"></div>
+</section>
+<section class="band two">
+  <div class="card needbox"><h2>What would make these pitches sharper</h2><p class="sub">The numbers here are passengers and schedules. Airlines will also ask about these:</p>
+    <ul>
+      <li><b>Seats and load factors</b> by route and month: BTS T-100 Segment, free from TranStats.</li>
+      <li><b>Fares and true origin–destination demand</b>, including trips that connect in Atlanta or Charlotte: the DB1B 10% ticket sample, free from BTS.</li>
+      <li><b>Leakage to Orlando and Sanford</b>: local travellers who drive to another airport. Needs ticket data by home ZIP code (paid sources) or a local survey.</li>
+      <li><b>Incentives on offer</b>: fee waivers and marketing money the airport can put behind a new route.</li>
+    </ul></div>
+  <div class="card"><h2>How to read the evidence</h2><p class="sub">All passenger figures are departing passengers (one direction) from BTS T-100 Segment via DWU Consulting, latest month August 2026.</p>
+    <ul class="signs">
+      <li><b>2025</b><span>Full-year totals and route shares use 2025, the latest complete year.</span></li>
+      <li><b>YTD</b><span>“Jan–Aug 2026” compares with the same eight months of 2025.</span></li>
+      <li><b>i</b><span>Route status is from airline news and booking pages checked December 7, 2026. A route “on sale” can still be cut before it flies.</span></li>
+    </ul></div>
+</section>
+<footer class="wrap" style="padding-left:0;padding-right:0">
+  <p>Built by Manvi Sharma as an independent air service analysis of Daytona Beach International Airport (DAB). Not affiliated with or endorsed by the airport or any airline. These are suggestions from public data, not the airport’s plans.</p>
+  <details><summary>Sources</summary><ul class="src" id="srcs"></ul></details>
+</footer>
+</div>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+(() => {
+  const U = window.DU, D = U.D, K = D.kpi, nf = U.nf, esc = U.esc;
+  const car = (c) => D.carriers.find((x) => x.code === c);
+  const B6 = car('B6'), MX = car('MX');
+  U.flightBand(document.getElementById('fband'), ['DAB → JFK · lost', 'DAB → ATL · Delta', 'DAB → HVN · Avelo']);
+  const P = [
+    {c: '', t: 'Win back New York and Boston', who: ['Pitch to: an airline already flying New York to Florida'],
+      p: `The New York area lost every nonstop in 2026: Breeze dropped White Plains in May, and JetBlue ended JFK and Boston on September 9. JetBlue said daily service didn’t find enough demand, so pitch a winter-and-spring schedule instead, timed to the peak.`,
+      ev: [[B6.pax, 'departing on JetBlue in Dec 2025, its first month'], [5810, 'departing to White Plains in 2025'], [0, 'New York-area nonstops left']],
+      need: 'Needed: DB1B demand from Volusia County to New York, including trips that connect or start in Orlando.'},
+    {c: '', t: 'Defend Breeze’s four routes', who: ['Pitch to: Breeze Airways'],
+      p: `All four routes at risk are Breeze: Hartford, Providence, Raleigh-Durham and Akron-Canton. Breeze flew 17 departures from Daytona in September 2026, down from 41 a year earlier. Share demand by month, and offer marketing support for Hartford’s January 2027 restart.`,
+      ev: [[MX.pax, 'departing on Breeze in 2025'], [MX.share, 'of the airport’s 2025 passengers', 1, '', '%'], [4, 'routes at risk']],
+      need: 'Needed: load factors by route (T-100 seats) to show which Breeze routes fill.'},
+    {c: 'g', t: 'Keep Avelo growing', who: ['Pitch to: Avelo Airlines'],
+      p: `Avelo is shrinking its network, but both Daytona routes go to bases it kept, New Haven and Wilmington, and its Daytona flights are on sale through April 2027. Ask for a third weekly flight in the spring peak.`,
+      ev: [[K.avelo2, 'departing to New Haven and Wilmington in 2025'], [150000, 'customers flown at DAB since June 2023 (Avelo)'], [K.avelo2_share, 'of the airport’s 2025 passengers', 1, '', '%']],
+      need: 'Needed: Avelo’s monthly load factor on each route.'},
+    {c: 'b', t: 'Sell the spring peak to Delta and American', who: ['Pitch to: Delta', 'Pitch to: American'],
+      p: `March to May is when Daytona fills. Show both hub carriers the 2026 growth to argue for larger aircraft or an extra peak-day flight to Atlanta and Charlotte, and ask American for more event dates to Dallas-Fort Worth.`,
+      ev: [[K.peak_MarMay_2026, 'departing, March–May 2026'], [K.peak_change_pct, 'on March–May 2025', 1, '+', '%'], [K.best_month_pax, 'in April 2026, the best month in the data']],
+      need: 'Needed: seats by month on Atlanta and Charlotte, to show the peak is full.'},
+    {c: 'b', t: 'Measure what leaks to Orlando', who: ['For the airport’s own team'],
+      p: `Orlando International is ${D.nearby.MCO} miles away and Orlando Sanford ${D.nearby.SFB}, straight line. Local travellers who drive there are demand the airport can sell to airlines. Measuring it makes pitches one and four much stronger.`,
+      ev: [[D.nearby.MCO, 'miles to Orlando International (MCO)'], [D.nearby.SFB, 'miles to Orlando Sanford (SFB)'], [K.destinations_now, 'nonstops on sale at DAB']],
+      need: 'Needed: ticket data by home ZIP code, or a local travel survey.'},
+  ];
+  document.getElementById('pitches').innerHTML = P.map((x, i) => `<article class="pitch card ${x.c}" style="display:grid"><div class="pnum">${i + 1}</div><div>
+    <h2>${esc(x.t)}</h2><div>${x.who.map((w) => `<span class="who">${esc(w)}</span>`).join('')}</div>
+    <p style="margin:4px 0 0;max-width:80ch">${esc(x.p)}</p>
+    <div class="ev">${x.ev.map(([v, l, d, pre, suf]) => `<div><b data-v="${v}" data-d="${d || 0}" data-pre="${pre || ''}" data-suf="${suf || ''}">${pre || ''}${d ? v.toFixed(d) : nf(v)}${suf || ''}</b><span>${esc(l)}</span></div>`).join('')}</div>
+    <p class="need">${esc(x.need)}</p></div></article>`).join('');
+  document.getElementById('tl').innerHTML = D.timeline.map((y) => `<div class="yr"><h3>${y.y}</h3>${y.items.map((it) => `<p class="${it.neg ? 'neg' : ''}"><time>${esc(it.d)}</time>${esc(it.t)}</p>`).join('')}</div>`).join('');
+  document.getElementById('srcs').innerHTML = D.sources.map((s) => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
+
+  // reveal each pitch as it scrolls in, and count its numbers up
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = (el) => {
+    const v = +el.dataset.v, d = +el.dataset.d, pre = el.dataset.pre, suf = el.dataset.suf, t0 = performance.now();
+    const step = (now) => { const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 3), x = v * e; el.textContent = pre + (d ? x.toFixed(d) : nf(Math.round(x))) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); if (!reduce) e.target.querySelectorAll('b[data-v]').forEach(count); io.unobserve(e.target); } }), {threshold: 0.2});
+  document.querySelectorAll('.pitch').forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
